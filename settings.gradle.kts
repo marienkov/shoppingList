@@ -22,6 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Shoppling List"
-include(":app")
- 
+rootProject.name = "ShopplingList"
+include(":composeApp")
