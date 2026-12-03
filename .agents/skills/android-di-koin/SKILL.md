@@ -116,8 +116,14 @@ Use the `*Of` constructor-reference form by default. Only use the lambda form wh
  
 ---
  
+## Worker DI
+
+For WorkManager Worker injection, see **android-background** skill — covers `KoinWorkerFactory` setup, disabling the default initializer, and the `worker { }` scope.
+
+---
+
 ## Checklist: Adding DI for a New Feature
- 
+
 - [ ] Define `val <feature>DataModule = module { ... }` in `feature:data`
 - [ ] Define `val <feature>PresentationModule = module { ... }` in `feature:presentation`
 - [ ] Register both modules in `:app`'s `startKoin { modules(...) }`

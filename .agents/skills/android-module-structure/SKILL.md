@@ -80,7 +80,7 @@ Use **version catalogs** (`libs.versions.toml`) for all dependency and version m
 | Image loading | Coil |
 | Logging | Kermit |
 | Async | Coroutines + Flow |
-| Background tasks | WorkManager |
+| Background tasks | WorkManager — see **android-background** skill |
 | Secrets | `local.properties` + `BuildConfig` (Android); `BuildKonfig` (KMP) |
 | Testing | JUnit5, Turbine, AssertK, `kotlinx-coroutines-test` |
 | UI testing | `ComposeTestRule` |
