@@ -1,4 +1,4 @@
-package com.marvol.shopplinglist
+package com.marvol.shoppinglist
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

@@ -1,4 +1,4 @@
-package com.marvol.shopplinglist
+package com.marvol.shoppinglist
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -6,11 +6,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.marvol.shopplinglist.ui.theme.ShopplingListTheme
+import com.marvol.shoppinglist.ui.theme.ShoppingListTheme
 
 @Composable
 fun App() {
-    ShopplingListTheme {
+    ShoppingListTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             Greeting(
                 name = "Shopping List",

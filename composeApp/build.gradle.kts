@@ -45,11 +45,11 @@ kotlin {
 }
 
 android {
-    namespace = "com.marvol.shopplinglist"
+    namespace = "com.marvol.shoppinglist"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.marvol.shopplinglist"
+        applicationId = "com.marvol.shoppinglist"
         minSdk = 29
         targetSdk = 37
         versionCode = 1

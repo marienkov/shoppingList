@@ -1,4 +1,4 @@
-package com.marvol.shopplinglist.ui.theme
+package com.marvol.shoppinglist.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

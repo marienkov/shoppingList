@@ -1,4 +1,4 @@
-package com.marvol.shopplinglist.ui.theme
+package com.marvol.shoppinglist.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -19,7 +19,7 @@ private val LightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun ShopplingListTheme(
+fun ShoppingListTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
