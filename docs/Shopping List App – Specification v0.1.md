@@ -36,6 +36,13 @@ A Kotlin Multiplatform app for Android and iOS with a Compose Multiplatform UI. 
 - Ticked items on the recipient's page are struck through in place and never hidden or moved.
 - Architecture: shared domain, data, presentation and UI (Compose Multiplatform on both platforms). No Firebase for now.
 
+* Category order is fixed for the MVP, in a store-walk order (fruit and vegetables, bakery, dairy, meat and fish, household, other). Customizing it comes later.
+* The app's interface language follows the system language (Ukrainian or English, English as the fallback). The dictation language is a separate setting.
+* Category lookup searches the dictionaries of both languages whatever the dictation language is. Learned categories are shared across languages.
+* Persistence uses Room KMP (check that the current version supports the iOS target).
+* If offline Ukrainian recognition is unavailable on a device, the app falls back to the online recognizer, and shows a clear message when there is neither a language pack nor a network.
+* The share sheet sends a short text with the file, suggesting to open it in a browser to tick items.
+
 ## 4. Functional requirements
 
 ### 4.1 Voice input
@@ -46,7 +53,7 @@ A Kotlin Multiplatform app for Android and iOS with a Compose Multiplatform UI. 
 - Keep listening for about half a second after release so the last word is not cut off. (Proposed)
 - A first-use hint "Hold to speak" is shown, and a plain tap on the mic shows it again. (Proposed)
 - Screen-reader users get an alternative to holding, for example an action "dictate one item". (Proposed)
-- Risk: offline Ukrainian recognition depends on the device and downloaded language packs. The fallback is not decided yet.
+- Risk: offline Ukrainian recognition depends on the device and downloaded language packs. If offline recognition is unavailable, the app falls back to the online recognizer and shows a clear message when there is neither a language pack nor a network. (Decided)
 
 ### 4.2 Items
 
@@ -54,11 +61,11 @@ An item is the text exactly as spoken or typed, assigned to a category. Duplicat
 
 ### 4.3 Categories and the dictionary
 
-- The built-in dictionary maps word prefixes (stems) to categories, one dictionary per language, curated by the owner. (Decided)
+- The built-in dictionary maps word prefixes (stems) to categories, one dictionary per language, curated by the owner. Lookup searches both dictionaries whatever the dictation language is, and learned categories are shared across languages. (Decided)
 - Matching key: take the item text, make it lowercase, and remove digits and a small stop-list of unit and filler words (for example kg, kilo, gr, of, some, and Ukrainian equivalents). The original text is kept for display. (Decided)
 - Lookup order: a learned phrase for the same key first (Proposed), then the bundled dictionary by longest matching prefix (Decided). No match puts the item in "Other".
 - When the user changes an item's category, the app saves it under the matching key (the whole phrase minus digits and unit words). (Decided)
-- Items can be reordered by dragging within their category only. (Decided)
+- Items can be reordered by dragging within their category only. Categories themselves appear in a fixed store-walk order (fruit and vegetables, bakery, dairy, meat and fish, household, other); customizing the order comes later. (Decided)
 - Settings contains a "Learned categories" row with a Reset button, so a wrong correction can be undone. (Proposed)
 
 ### 4.4 Lists
@@ -69,13 +76,13 @@ An item is the text exactly as spoken or typed, assigned to a category. Duplicat
 
 ### 4.5 Sharing
 
-- Each share generates a new HTML file and opens the system share sheet (WhatsApp, email and so on). (Decided)
+- Each share generates a new HTML file and opens the system share sheet (WhatsApp, email and so on), with a short text suggesting to open the file in a browser to tick items. (Decided)
 - File name and `<title>`: `<List name> – shared <date>`, for example `Weekly-groceries_2026-12-02.html`. (Decided)
 - The sender never sees what the recipient ticked. (Decided)
 
 ### 4.6 Settings and splash
 
-- Settings: dictation language (Ukrainian or English), global. (Decided)
+- Settings: dictation language (Ukrainian or English), global and separate from the interface language, which follows the system language (English as the fallback). (Decided)
 - Splash: built with the platform launch mechanisms (Android SplashScreen API, iOS launch screen), using the app icon and background color, without custom text or an artificial delay. (Proposed)
 
 ## 5. The HTML page
@@ -98,7 +105,7 @@ Splash, My lists, Empty state, List editor, Microphone permission denied, Item d
 - Platform-specific code through `expect/actual`: speech recognition, the share sheet and file sharing, permissions, and the splash and launch screen. (Proposed)
 - Pure Kotlin, unit-tested modules (Proposed): `CategoryResolver` (key cleaning, learned phrases, longest-prefix lookup) and `HtmlExporter` (string generation of the page).
 - Speech interface (Proposed): `SpeechRecognizer.listen(language): Flow<SpeechEvent>` with `Partial`, `Utterance` and `Error` events. In hold-to-talk mode each press yields one `Utterance`.
-- Local database for lists, items and learned categories. The library is not decided yet (SQLDelight and Room KMP are the candidates). (Proposed)
+- Local database for lists, items and learned categories. The library is Room KMP; check that the current version supports the iOS target. (Decided)
 
 ### Data model (Proposed)
 
@@ -125,19 +132,16 @@ Full reference on the Design tokens artboard of the wireframes. Light values, wi
 - Type: Display 28/700, Title 22/700, Subtitle 20/600, Card title 18/600, Body 17/400, Secondary 14/400, Overline 13/600 caps, Caption 12/400.
 - Spacing: 4, 8, 12, 16, 20, 24, 32. Radius: 14 (cards), 24 to 28 (pills), 28 (dialogs). Border 1. Mic button 64.
 
-## 10. Risks and open questions
+## 10. Open tests, tasks and risks
 
-1. The HTML file on iOS (WhatsApp, Mail, Files) is untested.
-2. Offline Ukrainian speech recognition: availability and the fallback behavior.
+1. The HTML file on iOS (WhatsApp, Mail, Files) is untested: test it on a real iPhone.
+2. Offline Ukrainian speech recognition: test availability on real devices (the fallback is decided).
 3. The app name (the wireframes use a placeholder).
 4. The stop-list of unit and filler words, per language (owner task).
-5. Category order: fixed or customizable.
-6. The UI language of the app, and whether the dictionary searches both languages whatever the dictation language is.
-7. Persistence library.
-8. A wrong correction could pollute the learned dictionary; the Reset button is the mitigation.
-9. Recipients who tap the file in WhatsApp land in a viewer that cannot run it; the hint at the top is the only mitigation so far.
-10. Compose Multiplatform on iOS: check the swipe-back gesture and keyboard behavior feel native enough.
-11. Publishing on the App Store requires a paid developer membership.
+5. A wrong correction could pollute the learned dictionary; the Reset button is the mitigation.
+6. Recipients who tap the file in WhatsApp land in a viewer that cannot run it; the hint at the top of the page and the text sent with the file are the mitigations.
+7. Compose Multiplatform on iOS: check the swipe-back gesture and keyboard behavior feel native enough.
+8. Publishing on the App Store requires a paid developer membership.
 
 ## 11. Future ideas
 
