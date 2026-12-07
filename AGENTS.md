@@ -14,6 +14,7 @@ A local-first Kotlin Multiplatform (Android & iOS) shopping list app built with 
   - Android (`minSdk 29`, `targetSdk 37`, namespace `com.marvol.shoppinglist`)
   - iOS (`iosX64`, `iosArm64`, `iosSimulatorArm64`)
 - **Persistence**: Room KMP (SQLite)
+- **Dependency Injection**: Koin (KMP Koin Core, Koin Compose, Koin ViewModel)
 - **Speech Recognition**: Platform-native speech APIs (Android `SpeechRecognizer`, iOS `Speech` framework) via `expect`/`actual` interfaces.
 - **Sharing**: Native OS Share Sheet exporting self-contained HTML files with custom share text.
 
@@ -71,11 +72,15 @@ The wireframe PNGs located in `./ui/` define the target UI flows and design lang
 
 ## 6. Decided Architectural & Project Decisions
 - **Database**: Room KMP (SQLite).
+- **Dependency Injection**: Koin for KMP (constructor-reference bindings like `singleOf`, `viewModelOf`, initialized via `initKoin` in `commonMain` and called once per platform at app startup).
 - **Interface vs. Dictation Language**: App UI language follows system locale (English fallback); dictation language is configured separately in Settings. Dictionary prefix matching searches both Ukrainian and English dictionaries regardless of dictation setting.
 - **Sharing Text**: Share Sheet attaches a short message recommending opening the HTML file in a browser.
 - **Package Naming**: Cleaned up to `com.marvol.shoppinglist` / root project `ShoppingList`.
 
-## 7. Open Tasks & Testing Risks
+## 7. Agent Workflow Rules
+- **Git Staging**: Whenever a new file is created, immediately stage it with `git add <file-path>` (or `git add .`) so that newly created files are tracked in Git.
+
+## 8. Open Tasks & Testing Risks
 1. **iOS HTML Checklist Testing**: Verify HTML file handling & `localStorage` when opened via WhatsApp, Mail, and Files on a physical iPhone.
 2. **Offline Speech Recognition Verification**: Test Ukrainian offline speech recognition on real Android & iOS devices.
 3. **Stop-word Dictionary**: Finalize the list of unit and filler words for Ukrainian and English.

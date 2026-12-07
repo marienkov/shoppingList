@@ -13,3 +13,4 @@
 5. **Language Handling**: App UI locale follows system language (English fallback); dictation language is configured in Settings (Ukrainian or English). Category dictionary lookup searches both Ukrainian & English dictionaries simultaneously; learned category corrections are shared across languages.
 6. **Category Ordering**: Fixed store-walk order (*Fruit & Vegetables* → *Bakery* → *Dairy* → *Meat & Fish* → *Household* → *Other*).
 7. **Share Mechanism**: Native Share Sheet exporting `.html` file with short prefilled recommendation text.
+8. **Dependency Injection**: Koin for Kotlin Multiplatform (`koin-core`, `koin-compose`, `koin-compose-viewmodel`).
