@@ -6,6 +6,7 @@
 | Area | iOS Platform |
 | Size | M |
 | Wave | 2 |
+| Status | Pending |
 | Depends on | `platform-speech-interface` (`SpeechRecognizer`) |
 | Unlocks | none |
 

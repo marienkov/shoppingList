@@ -2,6 +2,15 @@
 
 > Initial plan created with Project Breakdown. This is starting context for chunk sessions, not a living spec. Each chunk session produces its own detailed implementation spec.
 
+## Current Project Status
+- **Overall Progress**: 2 / 14 Chunks Completed (14% complete)
+- **Completed Chunks**:
+  - `01-domain-core`: Domain models (`ShoppingList`, `ShoppingItem`, `Category`, `LearnedCategory`, `AppSettings`, `DictationLanguage`), `KeyNormalizer`, `CategoryResolver` with stem/prefix matching dictionaries for EN & UA, `DomainModule` Koin DI, and unit tests (`KeyNormalizerTest`, `CategoryResolverTest`).
+  - `04-ui-design-system`: Compose Multiplatform Material 3 theme (`Theme.kt`, `Color.kt`, `Type.kt`, `Dimens.kt`) and design system components (`TouchTargetRow`, `CategoryHeaderPill`, `ShoppingListDialog`, `UndoSnackbarBanner`, `HoldToTalkMicButton`, `DesignSystemShowcase`).
+- **In Progress / Next Up**:
+  - `02-platform-share-interface` & `03-platform-speech-interface` (Wave 1 remaining abstractions)
+  - `05-domain-html-exporter` & `06-kmp-db` (Wave 2 domain/data layers)
+
 ## Vision
 A local-first Kotlin Multiplatform app for Android and iOS built with Compose Multiplatform. Users create shopping lists by voice (hold-to-talk mic button, one item per press) or text, automatically categorized by a stem-matching dictionary (English & Ukrainian) with self-improving learned categories, and export lists as self-contained offline HTML checklists for sharing via messaging apps. No backend, no accounts, 100% offline.
 
@@ -66,7 +75,7 @@ A local-first Kotlin Multiplatform app for Android and iOS built with Compose Mu
 ## Waves
 | Wave | Chunks (parallelizable) |
 |---|---|
-| 1 | `domain-core` (Domain, M), `platform-share-interface` (KMP Core, S), `platform-speech-interface` (KMP Core, S), `ui-design-system` (KMP UI, M) |
+| 1 | `domain-core` (Domain, M - **COMPLETED**), `platform-share-interface` (KMP Core, S), `platform-speech-interface` (KMP Core, S), `ui-design-system` (KMP UI, M - **COMPLETED**) |
 | 2 | `domain-html-exporter` (Domain, S), `kmp-db` (KMP Core, M), `android-share-impl` (Android, S), `android-speech-impl` (Android, M), `ios-share-impl` (iOS, S), `ios-speech-impl` (iOS, M) |
 | 3 | `ui-nav-shell` (KMP UI, S) |
 | 4 | `feature-my-lists` (KMP UI, M), `feature-settings` (KMP UI, S) |
@@ -75,22 +84,22 @@ A local-first Kotlin Multiplatform app for Android and iOS built with Compose Mu
 **Critical path:** `domain-core` → `kmp-db` → `ui-nav-shell` → `feature-my-lists` → `feature-list-editor`
 
 ## Chunk index
-| # | Chunk | Area | Size | Wave | Depends on | Unlocks |
-|---|---|---|---|---|---|---|
-| 01 | [Domain models, category resolver, & key normalization](chunks/01-domain-core.md) | Domain | M | 1 | — | `domain-html-exporter`, `kmp-db` |
-| 02 | [Platform ShareSheet abstraction interface](chunks/02-platform-share-interface.md) | KMP Core | S | 1 | — | `android-share-impl`, `ios-share-impl` |
-| 03 | [Platform SpeechRecognizer abstraction interface](chunks/03-platform-speech-interface.md) | KMP Core | S | 1 | — | `android-speech-impl`, `ios-speech-impl` |
-| 04 | [Compose Multiplatform design system & theme](chunks/04-ui-design-system.md) | KMP UI | M | 1 | — | `ui-nav-shell` |
-| 05 | [Offline HTML checklist generator](chunks/05-domain-html-exporter.md) | Domain | S | 2 | `domain-core` | `feature-list-editor` |
-| 06 | [Room KMP database & DAOs](chunks/06-kmp-db.md) | KMP Core | M | 2 | `domain-core` | `ui-nav-shell` |
-| 07 | [Android ShareSheet & launch screen implementation](chunks/07-android-share-impl.md) | Android | S | 2 | `platform-share-interface` | — |
-| 08 | [Android SpeechRecognizer platform implementation](chunks/08-android-speech-impl.md) | Android | M | 2 | `platform-speech-interface` | — |
-| 09 | [iOS ShareSheet & launch screen implementation](chunks/09-ios-share-impl.md) | iOS | S | 2 | `platform-share-interface` | — |
-| 10 | [iOS Speech framework platform implementation](chunks/10-ios-speech-impl.md) | iOS | M | 2 | `platform-speech-interface` | — |
-| 11 | [Compose Multiplatform navigation shell & AppSettings integration](chunks/11-ui-nav-shell.md) | KMP UI | S | 3 | `ui-design-system`, `kmp-db` | `feature-my-lists`, `feature-settings` |
-| 12 | [My Lists screen & list management](chunks/12-feature-my-lists.md) | KMP UI | M | 4 | `ui-nav-shell` | `feature-list-editor` |
-| 13 | [Settings screen & dictionary reset](chunks/13-feature-settings.md) | KMP UI | S | 4 | `ui-nav-shell` | — |
-| 14 | [List Editor screen & voice hold-to-talk integration](chunks/14-feature-list-editor.md) | KMP UI | L | 5 | `feature-my-lists`, `domain-html-exporter`, `platform-speech-interface`, `platform-share-interface` | — |
+| # | Chunk | Area | Size | Wave | Status | Depends on | Unlocks |
+|---|---|---|---|---|---|---|---|
+| 01 | [Domain models, category resolver, & key normalization](chunks/01-domain-core.md) | Domain | M | 1 | **Completed** | — | `domain-html-exporter`, `kmp-db` |
+| 02 | [Platform ShareSheet abstraction interface](chunks/02-platform-share-interface.md) | KMP Core | S | 1 | Pending | — | `android-share-impl`, `ios-share-impl` |
+| 03 | [Platform SpeechRecognizer abstraction interface](chunks/03-platform-speech-interface.md) | KMP Core | S | 1 | Pending | — | `android-speech-impl`, `ios-speech-impl` |
+| 04 | [Compose Multiplatform design system & theme](chunks/04-ui-design-system.md) | KMP UI | M | 1 | **Completed** | — | `ui-nav-shell` |
+| 05 | [Offline HTML checklist generator](chunks/05-domain-html-exporter.md) | Domain | S | 2 | Pending | `domain-core` | `feature-list-editor` |
+| 06 | [Room KMP database & DAOs](chunks/06-kmp-db.md) | KMP Core | M | 2 | Pending | `domain-core` | `ui-nav-shell` |
+| 07 | [Android ShareSheet & launch screen implementation](chunks/07-android-share-impl.md) | Android | S | 2 | Pending | `platform-share-interface` | — |
+| 08 | [Android SpeechRecognizer platform implementation](chunks/08-android-speech-impl.md) | Android | M | 2 | Pending | `platform-speech-interface` | — |
+| 09 | [iOS ShareSheet & launch screen implementation](chunks/09-ios-share-impl.md) | iOS | S | 2 | Pending | `platform-share-interface` | — |
+| 10 | [iOS Speech framework platform implementation](chunks/10-ios-speech-impl.md) | iOS | M | 2 | Pending | `platform-speech-interface` | — |
+| 11 | [Compose Multiplatform navigation shell & AppSettings integration](chunks/11-ui-nav-shell.md) | KMP UI | S | 3 | Pending | `ui-design-system`, `kmp-db` | `feature-my-lists`, `feature-settings` |
+| 12 | [My Lists screen & list management](chunks/12-feature-my-lists.md) | KMP UI | M | 4 | Pending | `ui-nav-shell` | `feature-list-editor` |
+| 13 | [Settings screen & dictionary reset](chunks/13-feature-settings.md) | KMP UI | S | 4 | Pending | `ui-nav-shell` | — |
+| 14 | [List Editor screen & voice hold-to-talk integration](chunks/14-feature-list-editor.md) | KMP UI | L | 5 | Pending | `feature-my-lists`, `domain-html-exporter`, `platform-speech-interface`, `platform-share-interface` | — |
 
 ## Global open questions
 - Finalization of the bundled stem/prefix stop-words dictionaries for Ukrainian and English.
@@ -98,7 +107,7 @@ A local-first Kotlin Multiplatform app for Android and iOS built with Compose Mu
 
 ## Viewing the graph
 Open `graph.html` in a browser. Regenerate after editing `graph.json`:
-`python3 .agent/skills/project-breakdown/scripts/build_graph.py docs/breakdown/graph.json`
+`python3 .agents/skills/project-breakdown/scripts/build_graph.py docs/breakdown/graph.json`
 
 ## Starting a chunk session
 Use this prompt to begin work on a chunk in a fresh session:

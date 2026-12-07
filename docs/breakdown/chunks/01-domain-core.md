@@ -6,6 +6,7 @@
 | Area | Domain Logic |
 | Size | M |
 | Wave | 1 |
+| Status | Completed |
 | Depends on | none |
 | Unlocks | `domain-html-exporter`, `kmp-db` |
 

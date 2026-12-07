@@ -16,6 +16,7 @@
       "title": "Domain models, category resolver, & key normalization",
       "area": "domain",
       "size": "M",
+      "status": "completed",
       "summary": "Core domain entities, stem/prefix key normalization algorithm (removing digits and stop-words), longest-prefix dictionary matching for English & Ukrainian, and learned category overrides.",
       "doneWhen": "Unit tests verify key cleaning, longest prefix dictionary matching, learned phrase overriding, and fallback to 'Other'.",
       "dependsOn": []
@@ -25,6 +26,7 @@
       "title": "Offline HTML checklist generator",
       "area": "domain",
       "size": "S",
+      "status": "pending",
       "summary": "Pure Kotlin HtmlExporter generating standalone static HTML with inline CSS/JS for checklist ticking, localStorage state, and non-JS fallback header.",
       "doneWhen": "Unit tests verify HTML string output, static markup fallback, CSS variable styling, and per-export ID generation.",
       "dependsOn": ["domain-core"]
@@ -34,6 +36,7 @@
       "title": "Room KMP database & DAOs",
       "area": "kmp-core",
       "size": "M",
+      "status": "pending",
       "summary": "Room KMP database implementation for Android and iOS targets with DAOs for lists, items, learned categories, and app settings.",
       "doneWhen": "In-memory Room KMP unit/integration tests pass on both platforms for CRUD operations and reactive Flow queries.",
       "dependsOn": ["domain-core"]
@@ -43,6 +46,7 @@
       "title": "Compose Multiplatform design system & theme",
       "area": "kmp-ui",
       "size": "M",
+      "status": "completed",
       "summary": "Material 3 design tokens implementation (colors, typography, spacing, radii), light/dark mode setup, custom 64dp mic button, 48dp touch targets, and reusable UI components.",
       "doneWhen": "Previews for design system components (buttons, chips, list items, dialogs, snackbars) render correctly in light and dark mode.",
       "dependsOn": []
@@ -52,6 +56,7 @@
       "title": "Platform SpeechRecognizer abstraction interface",
       "area": "kmp-core",
       "size": "S",
+      "status": "pending",
       "summary": "Common expect/actual SpeechRecognizer interface and SpeechEvent Flow abstraction supporting hold-to-talk single utterance dictation with ~0.5s audio tail buffer.",
       "doneWhen": "Shared interface and event flow compile on commonMain with stubbed contract tests.",
       "dependsOn": []
@@ -61,6 +66,7 @@
       "title": "Platform ShareSheet abstraction interface",
       "area": "kmp-core",
       "size": "S",
+      "status": "pending",
       "summary": "Common expect/actual ShareSheet interface for sharing the generated HTML checklist file with short recommendation text.",
       "doneWhen": "Shared interface compiles on commonMain with stubbed contract tests.",
       "dependsOn": []
@@ -70,6 +76,7 @@
       "title": "Compose Multiplatform navigation shell & AppSettings integration",
       "area": "kmp-ui",
       "size": "S",
+      "status": "pending",
       "summary": "Navigation Graph setup between My Lists, List Editor, and Settings screens, incorporating edge-to-edge layout and AppSettings state management.",
       "doneWhen": "App launches into navigation shell and transitions smoothly between screens.",
       "dependsOn": ["ui-design-system", "kmp-db"]
@@ -79,6 +86,7 @@
       "title": "My Lists screen & list management",
       "area": "kmp-ui",
       "size": "M",
+      "status": "pending",
       "summary": "My Lists screen UI and ViewModel: overview of saved lists, '+ New list' creation, edit in-place, rename/duplicate, and swipe/long-press delete with 5-second Undo snackbar.",
       "doneWhen": "UI integration tests verify list creation, list opening, renaming, deletion, and Undo restoration.",
       "dependsOn": ["ui-nav-shell"]
@@ -88,6 +96,7 @@
       "title": "Settings screen & dictionary reset",
       "area": "kmp-ui",
       "size": "S",
+      "status": "pending",
       "summary": "Settings screen UI and ViewModel for changing dictation language (Ukrainian/English) and resetting learned categories dictionary.",
       "doneWhen": "Settings screen updates persistent dictation preference and resets learned categories in Room DB.",
       "dependsOn": ["ui-nav-shell"]
@@ -97,6 +106,7 @@
       "title": "Android SpeechRecognizer platform implementation",
       "area": "android",
       "size": "M",
+      "status": "pending",
       "summary": "Android actual implementation of SpeechRecognizer using Android SpeechRecognizer API with RECORD_AUDIO runtime permission check, ~0.5s audio tail buffer, and online fallback.",
       "doneWhen": "Device tests on Android verify microphone permission prompt, hold-to-talk speech listening, utterance emission, and online fallback.",
       "dependsOn": ["platform-speech-interface"]
@@ -106,6 +116,7 @@
       "title": "Android ShareSheet & launch screen implementation",
       "area": "android",
       "size": "S",
+      "status": "pending",
       "summary": "Android actual implementation of ShareSheet using Android Intent.ACTION_SEND with FileProvider, plus Android SplashScreen API integration.",
       "doneWhen": "Android app launches with platform splash screen and opens native share sheet with generated HTML file.",
       "dependsOn": ["platform-share-interface"]
@@ -115,6 +126,7 @@
       "title": "iOS Speech framework platform implementation",
       "area": "ios",
       "size": "M",
+      "status": "pending",
       "summary": "iOS actual implementation of SpeechRecognizer using iOS SFSpeechRecognizer and AVAudioEngine with microphone and speech recognition permission prompts, ~0.5s tail buffer, and online fallback.",
       "doneWhen": "iOS simulator/device tests verify speech permissions, audio recording, utterance emission, and error handling.",
       "dependsOn": ["platform-speech-interface"]
@@ -124,6 +136,7 @@
       "title": "iOS ShareSheet & launch screen implementation",
       "area": "ios",
       "size": "S",
+      "status": "pending",
       "summary": "iOS actual implementation of ShareSheet using UIActivityViewController exporting local HTML file, plus iOS launch screen setup.",
       "doneWhen": "iOS app launches with platform launch screen and presents UIActivityViewController sharing generated HTML file.",
       "dependsOn": ["platform-share-interface"]
@@ -133,6 +146,7 @@
       "title": "List Editor screen & voice hold-to-talk integration",
       "area": "kmp-ui",
       "size": "L",
+      "status": "pending",
       "summary": "Comprehensive List Editor screen & ViewModel: category-grouped items (store-walk order), manual text input, 64dp hold-to-talk mic button integration, category reassignment menu, drag-and-drop reordering within category, item deletion with Undo, permission denied banner, and HTML checklist export action.",
       "doneWhen": "Full feature flow works: user adds items by voice or text, reclassifies categories, reorders items, deletes items with Undo, and triggers export to share sheet.",
       "dependsOn": ["feature-my-lists", "domain-html-exporter", "platform-speech-interface", "platform-share-interface"]

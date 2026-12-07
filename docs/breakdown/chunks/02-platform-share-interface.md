@@ -6,6 +6,7 @@
 | Area | KMP Core & Persistence |
 | Size | S |
 | Wave | 1 |
+| Status | Pending |
 | Depends on | none |
 | Unlocks | `android-share-impl`, `ios-share-impl` |
 

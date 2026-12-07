@@ -6,6 +6,7 @@
 | Area | KMP UI & Presentation |
 | Size | S |
 | Wave | 4 |
+| Status | Pending |
 | Depends on | `ui-nav-shell` |
 | Unlocks | none |
 

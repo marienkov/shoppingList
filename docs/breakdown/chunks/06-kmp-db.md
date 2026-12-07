@@ -6,6 +6,7 @@
 | Area | KMP Core & Persistence |
 | Size | M |
 | Wave | 2 |
+| Status | Pending |
 | Depends on | `domain-core` (Domain models) |
 | Unlocks | `ui-nav-shell` |
 

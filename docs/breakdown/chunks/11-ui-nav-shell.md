@@ -6,6 +6,7 @@
 | Area | KMP UI & Presentation |
 | Size | S |
 | Wave | 3 |
+| Status | Pending |
 | Depends on | `ui-design-system`, `kmp-db` |
 | Unlocks | `feature-my-lists`, `feature-settings` |
 

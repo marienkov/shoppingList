@@ -6,6 +6,7 @@
 | Area | KMP UI & Presentation |
 | Size | L |
 | Wave | 5 |
+| Status | Pending |
 | Depends on | `feature-my-lists`, `domain-html-exporter`, `platform-speech-interface`, `platform-share-interface` |
 | Unlocks | none |
 

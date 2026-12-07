@@ -6,6 +6,7 @@
 | Area | Domain Logic |
 | Size | S |
 | Wave | 2 |
+| Status | Pending |
 | Depends on | `domain-core` (`ShoppingList`, `ShoppingItem`, `Category`) |
 | Unlocks | `feature-list-editor` |
 
