@@ -66,7 +66,7 @@
       "title": "Platform ShareSheet abstraction interface",
       "area": "kmp-core",
       "size": "S",
-      "status": "pending",
+      "status": "completed",
       "summary": "Common expect/actual ShareSheet interface for sharing the generated HTML checklist file with short recommendation text.",
       "doneWhen": "Shared interface compiles on commonMain with stubbed contract tests.",
       "dependsOn": []

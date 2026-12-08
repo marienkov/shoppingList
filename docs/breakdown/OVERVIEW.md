@@ -3,12 +3,13 @@
 > Initial plan created with Project Breakdown. This is starting context for chunk sessions, not a living spec. Each chunk session produces its own detailed implementation spec.
 
 ## Current Project Status
-- **Overall Progress**: 2 / 14 Chunks Completed (14% complete)
+- **Overall Progress**: 3 / 14 Chunks Completed (21% complete)
 - **Completed Chunks**:
   - `01-domain-core`: Domain models (`ShoppingList`, `ShoppingItem`, `Category`, `LearnedCategory`, `AppSettings`, `DictationLanguage`), `KeyNormalizer`, `CategoryResolver` with stem/prefix matching dictionaries for EN & UA, `DomainModule` Koin DI, and unit tests (`KeyNormalizerTest`, `CategoryResolverTest`).
+  - `02-platform-share-interface`: `SharePayload` model, `ShareSheet` interface, `FakeShareSheet` stub, `FakeShareSheetTest` unit tests, and `PlatformShareModule` Koin DI.
   - `04-ui-design-system`: Compose Multiplatform Material 3 theme (`Theme.kt`, `Color.kt`, `Type.kt`, `Dimens.kt`) and design system components (`TouchTargetRow`, `CategoryHeaderPill`, `ShoppingListDialog`, `UndoSnackbarBanner`, `HoldToTalkMicButton`, `DesignSystemShowcase`).
 - **In Progress / Next Up**:
-  - `02-platform-share-interface` & `03-platform-speech-interface` (Wave 1 remaining abstractions)
+  - `03-platform-speech-interface` (Wave 1 remaining abstraction)
   - `05-domain-html-exporter` & `06-kmp-db` (Wave 2 domain/data layers)
 
 ## Vision
@@ -87,7 +88,7 @@ A local-first Kotlin Multiplatform app for Android and iOS built with Compose Mu
 | # | Chunk | Area | Size | Wave | Status | Depends on | Unlocks |
 |---|---|---|---|---|---|---|---|
 | 01 | [Domain models, category resolver, & key normalization](chunks/01-domain-core.md) | Domain | M | 1 | **Completed** | — | `domain-html-exporter`, `kmp-db` |
-| 02 | [Platform ShareSheet abstraction interface](chunks/02-platform-share-interface.md) | KMP Core | S | 1 | Pending | — | `android-share-impl`, `ios-share-impl` |
+| 02 | [Platform ShareSheet abstraction interface](chunks/02-platform-share-interface.md) | KMP Core | S | 1 | **Completed** | — | `android-share-impl`, `ios-share-impl` |
 | 03 | [Platform SpeechRecognizer abstraction interface](chunks/03-platform-speech-interface.md) | KMP Core | S | 1 | Pending | — | `android-speech-impl`, `ios-speech-impl` |
 | 04 | [Compose Multiplatform design system & theme](chunks/04-ui-design-system.md) | KMP UI | M | 1 | **Completed** | — | `ui-nav-shell` |
 | 05 | [Offline HTML checklist generator](chunks/05-domain-html-exporter.md) | Domain | S | 2 | Pending | `domain-core` | `feature-list-editor` |
