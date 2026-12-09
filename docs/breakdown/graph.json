@@ -56,7 +56,7 @@
       "title": "Platform SpeechRecognizer abstraction interface",
       "area": "kmp-core",
       "size": "S",
-      "status": "pending",
+      "status": "completed",
       "summary": "Common expect/actual SpeechRecognizer interface and SpeechEvent Flow abstraction supporting hold-to-talk single utterance dictation with ~0.5s audio tail buffer.",
       "doneWhen": "Shared interface and event flow compile on commonMain with stubbed contract tests.",
       "dependsOn": []
