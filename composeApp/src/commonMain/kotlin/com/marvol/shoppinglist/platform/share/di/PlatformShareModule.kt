@@ -1,10 +1,5 @@
 package com.marvol.shoppinglist.platform.share.di
 
-import com.marvol.shoppinglist.platform.share.FakeShareSheet
-import com.marvol.shoppinglist.platform.share.ShareSheet
-import org.koin.dsl.bind
-import org.koin.dsl.module
+import org.koin.core.module.Module
 
-val platformShareModule = module {
-    single { FakeShareSheet() } bind ShareSheet::class
-}
+expect val platformShareModule: Module
