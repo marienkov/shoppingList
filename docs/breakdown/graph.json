@@ -116,7 +116,7 @@
       "title": "Android ShareSheet & launch screen implementation",
       "area": "android",
       "size": "S",
-      "status": "pending",
+      "status": "completed",
       "summary": "Android actual implementation of ShareSheet using Android Intent.ACTION_SEND with FileProvider, plus Android SplashScreen API integration.",
       "doneWhen": "Android app launches with platform splash screen and opens native share sheet with generated HTML file.",
       "dependsOn": ["platform-share-interface"]

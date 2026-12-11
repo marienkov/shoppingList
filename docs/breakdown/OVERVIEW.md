@@ -3,12 +3,13 @@
 > Initial plan created with Project Breakdown. This is starting context for chunk sessions, not a living spec. Each chunk session produces its own detailed implementation spec.
 
 ## Current Project Status
-- **Overall Progress**: 4 / 14 Chunks Completed (29% complete)
+- **Overall Progress**: 5 / 14 Chunks Completed (36% complete)
 - **Completed Chunks**:
   - `01-domain-core`: Domain models (`ShoppingList`, `ShoppingItem`, `Category`, `LearnedCategory`, `AppSettings`, `DictationLanguage`), `KeyNormalizer`, `CategoryResolver` with stem/prefix matching dictionaries for EN & UA, `DomainModule` Koin DI, and unit tests (`KeyNormalizerTest`, `CategoryResolverTest`).
   - `02-platform-share-interface`: `SharePayload` model, `ShareSheet` interface, `FakeShareSheet` stub, `FakeShareSheetTest` unit tests, and `PlatformShareModule` Koin DI.
   - `03-platform-speech-interface`: `SpeechRecognizer` interface, `SpeechEvent` / `SpeechError` hierarchy, `FakeSpeechRecognizer` stub, `FakeSpeechRecognizerTest` unit tests, and `PlatformSpeechModule` Koin DI.
   - `04-ui-design-system`: Compose Multiplatform Material 3 theme (`Theme.kt`, `Color.kt`, `Type.kt`, `Dimens.kt`) and design system components (`TouchTargetRow`, `CategoryHeaderPill`, `ShoppingListDialog`, `UndoSnackbarBanner`, `HoldToTalkMicButton`, `DesignSystemShowcase`).
+  - `07-android-share-impl`: `AndroidShareSheet` implementation using `FileProvider` & `Intent.ACTION_SEND` chooser, `file_paths.xml` config, `androidx.core:core-splashscreen` setup, and `PlatformShareModule` Koin binding in `androidMain`.
 - **In Progress / Next Up**:
   - `05-domain-html-exporter` & `06-kmp-db` (Wave 2 domain/data layers)
 
@@ -76,8 +77,8 @@ A local-first Kotlin Multiplatform app for Android and iOS built with Compose Mu
 ## Waves
 | Wave | Chunks (parallelizable) |
 |---|---|
-| 1 | `domain-core` (Domain, M - **COMPLETED**), `platform-share-interface` (KMP Core, S), `platform-speech-interface` (KMP Core, S), `ui-design-system` (KMP UI, M - **COMPLETED**) |
-| 2 | `domain-html-exporter` (Domain, S), `kmp-db` (KMP Core, M), `android-share-impl` (Android, S), `android-speech-impl` (Android, M), `ios-share-impl` (iOS, S), `ios-speech-impl` (iOS, M) |
+| 1 | `domain-core` (Domain, M - **COMPLETED**), `platform-share-interface` (KMP Core, S - **COMPLETED**), `platform-speech-interface` (KMP Core, S - **COMPLETED**), `ui-design-system` (KMP UI, M - **COMPLETED**) |
+| 2 | `domain-html-exporter` (Domain, S), `kmp-db` (KMP Core, M), `android-share-impl` (Android, S - **COMPLETED**), `android-speech-impl` (Android, M), `ios-share-impl` (iOS, S), `ios-speech-impl` (iOS, M) |
 | 3 | `ui-nav-shell` (KMP UI, S) |
 | 4 | `feature-my-lists` (KMP UI, M), `feature-settings` (KMP UI, S) |
 | 5 | `feature-list-editor` (KMP UI, L) |
@@ -93,7 +94,7 @@ A local-first Kotlin Multiplatform app for Android and iOS built with Compose Mu
 | 04 | [Compose Multiplatform design system & theme](chunks/04-ui-design-system.md) | KMP UI | M | 1 | **Completed** | — | `ui-nav-shell` |
 | 05 | [Offline HTML checklist generator](chunks/05-domain-html-exporter.md) | Domain | S | 2 | Pending | `domain-core` | `feature-list-editor` |
 | 06 | [Room KMP database & DAOs](chunks/06-kmp-db.md) | KMP Core | M | 2 | Pending | `domain-core` | `ui-nav-shell` |
-| 07 | [Android ShareSheet & launch screen implementation](chunks/07-android-share-impl.md) | Android | S | 2 | Pending | `platform-share-interface` | — |
+| 07 | [Android ShareSheet & launch screen implementation](chunks/07-android-share-impl.md) | Android | S | 2 | **Completed** | `platform-share-interface` | — |
 | 08 | [Android SpeechRecognizer platform implementation](chunks/08-android-speech-impl.md) | Android | M | 2 | Pending | `platform-speech-interface` | — |
 | 09 | [iOS ShareSheet & launch screen implementation](chunks/09-ios-share-impl.md) | iOS | S | 2 | Pending | `platform-share-interface` | — |
 | 10 | [iOS Speech framework platform implementation](chunks/10-ios-speech-impl.md) | iOS | M | 2 | Pending | `platform-speech-interface` | — |

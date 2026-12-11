@@ -6,7 +6,7 @@
 | Area | Android Platform |
 | Size | S |
 | Wave | 2 |
-| Status | Pending |
+| Status | Completed |
 | Depends on | `platform-share-interface` (`ShareSheet`) |
 | Unlocks | none |
 
