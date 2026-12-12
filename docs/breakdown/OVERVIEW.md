@@ -66,7 +66,7 @@ A local-first Kotlin Multiplatform app for Android and iOS built with Compose Mu
 ## Existing foundations
 - KMP Gradle project structure with `:composeApp` module configured for Android and iOS.
 - Cleaned up package namespace (`com.marvol.shoppinglist`).
-- Top-level wireframes (`./ui/`) and specification documents (`AGENTS.md`, `docs/Shopping List App – Specification v0.1.md`).
+- Top-level wireframes (`./ui/`) and specification documents (`AGENTS.md`, `docs/shopping-list-app-specification-v0.1.md`).
 
 ## Structural approach
 - Shared domain logic (`domain-core`) settled in Wave 1 before persistence, UI, or export generator build on it.

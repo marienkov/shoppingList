@@ -2,6 +2,7 @@
 
 ## 1. Executive Summary
 A local-first Kotlin Multiplatform (Android & iOS) shopping list app built with Compose Multiplatform.
+- **Specification**: Initial product specification is documented in [shopping-list-app-specification-v0.1.md](docs/shopping-list-app-specification-v0.1.md) (living draft, subject to change as requirements evolve).
 - **Core Concept**: Voice-driven list creation (hold-to-talk) with automatic category assignment, exported as a single self-contained offline HTML checklist shared via instant messengers.
 - **No Backend & No Accounts**: 100% offline; state is persisted locally on device using Room KMP.
 - **Target Audience**: Households (e.g. couples/families).
@@ -19,7 +20,7 @@ A local-first Kotlin Multiplatform (Android & iOS) shopping list app built with 
 - **Sharing**: Native OS Share Sheet exporting self-contained HTML files with custom share text.
 
 ## 3. Screens & Wireframes (`ui/` folder)
-The target UI flows, screen descriptions, and wireframe PNG references are documented in [ui/README.md](file:///Users/v.marienkov/Work/Vova/ShoppingList/ui/README.md).
+The target UI flows, screen descriptions, and wireframe PNG references are documented in [ui/README.md](ui/README.md).
 
 ## 4. Decided Architectural & Project Decisions
 - **Database**: Room KMP (SQLite).

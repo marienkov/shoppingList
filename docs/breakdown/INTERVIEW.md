@@ -2,7 +2,7 @@
 
 ## Context & Foundations
 - **Project Type**: Kotlin Multiplatform (Android & iOS) app using Compose Multiplatform for shared UI.
-- **Specification Source**: `docs/Shopping List App – Specification v0.1.md` and `AGENTS.md`.
+- **Specification Source**: `docs/shopping-list-app-specification-v0.1.md` and `AGENTS.md`.
 - **Existing Foundations**: Greenfield app with initial KMP module structure (`composeApp`), build scripts (`build.gradle.kts`, `settings.gradle.kts`), and cleaned up package name (`com.marvol.shoppinglist`).
 
 ## Architecture Decisions
